@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c5ce7"><meta name="description" content="CLUE — a fun learning library for children aged 5–10">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>CLUE • Learn something new</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">C</span><div><strong>CLUE</strong><small>Curious Learners • Unlimited Exploration</small></div></div><div class="points">⭐ <span id="points">0</span></div></header>
+<main id="app">
+<section id="home" class="screen active">
+<div class="hero"><span class="eyebrow">WELCOME, EXPLORER!</span><h1>Learning is an <em>adventure.</em></h1><p>Pick a subject, discover something new, and collect stars along the way.</p><button class="primary" onclick="showScreen('subjects')">Start learning <span>→</span></button><div class="hero-art">📚 ✨ 🧠</div></div>
+<h2>Choose your adventure</h2><div class="subject-grid">
+<button class="subject math" onclick="openSubject('Mathematics')"><span>🔢</span><b>Mathematics</b><small>Numbers, shapes & more</small></button>
+<button class="subject english" onclick="openSubject('English')"><span>📖</span><b>English</b><small>Words, grammar & stories</small></button>
+<button class="subject science" onclick="openSubject('Science')"><span>🔬</span><b>Science</b><small>Explore our world</small></button>
+<button class="subject languages" onclick="openSubject('Languages')"><span>🌍</span><b>Languages</b><small>Words from around the world</small></button>
+</div></section>
+<section id="subjects" class="screen"><button class="back" onclick="showScreen('home')">← Home</button><h1 id="subject-title">Choose a subject</h1><p class="muted">Choose a topic to begin your lesson.</p><div id="topic-list" class="topic-list"></div></section>
+<section id="lesson" class="screen"><button class="back" onclick="showScreen('subjects')">← Topics</button><div class="lesson-card"><span class="eyebrow">YOUR LESSON</span><h1 id="lesson-title"></h1><p id="lesson-text"></p><div class="example" id="lesson-example"></div><button class="primary" onclick="startQuiz()">Try the quiz →</button></div></section>
+<section id="quiz" class="screen"><button class="back" onclick="showScreen('lesson')">← Lesson</button><div class="quiz-meta"><span id="quiz-topic"></span><span id="question-count"></span></div><div class="progress"><span id="progress-bar"></span></div><h1 id="question"></h1><div id="answers" class="answers"></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="next" class="primary" onclick="nextQuestion()" disabled>Continue →</button></section>
+<section id="result" class="screen result"><div class="result-icon">🏆</div><span class="eyebrow">ADVENTURE COMPLETE</span><h1 id="result-title">Great work!</h1><p id="result-message"></p><div class="result-stars">⭐ <b id="earned">0</b> stars earned</div><button class="primary" onclick="showScreen('subjects')">Choose another topic</button><button class="back center" onclick="showScreen('home')">Back to home</button></section>
+<section id="progress" class="screen"><h1>Your progress</h1><div class="progress-card"><span>⭐</span><div><b id="total-points">0 stars</b><small>Keep learning to collect more!</small></div></div><div class="progress-card"><span>🎯</span><div><b id="completed-count">0 adventures</b><small>Lessons you've completed on this device</small></div></div><p class="muted">Your progress is saved on this device only.</p></section>
+</main>
+<nav class="bottom"><button onclick="showScreen('home')"><span>🏠</span>Home</button><button onclick="showScreen('subjects')"><span>📚</span>Learn</button><button onclick="showScreen('progress')"><span>⭐</span>Progress</button></nav>
+<script src="app.js"></script>
+</body></html>
